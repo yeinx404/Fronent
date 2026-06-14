@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rarity Banco 💎</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: {
+                            DEFAULT: '#4E342E',
+                            light: '#6D4C41',
+                            dark: '#3E2723',
+                        },
+                        crema: {
+                            DEFAULT: '#FFF8E7',
+                            dark: '#F3E8D6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-crema text-espresso font-sans min-h-screen flex flex-col">
+
+
+    <nav id="main-nav" class="bg-white border-b border-espresso/10 shadow-sm hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+
+                <div class="flex items-center">
+                    <i class="fa-solid fa-gem text-espresso text-xl mr-3"></i>
+                    <span class="font-semibold tracking-widest text-espresso">RARITY BANCO</span>
+                    <span id="role-badge" class="ml-4 px-2 py-0.5 text-[10px] uppercase tracking-wider rounded border border-espresso/20 text-espresso/70 hidden sm:block"></span>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <span id="nav-user-name" class="hidden sm:block text-sm text-espresso/80 font-medium"></span>
+                    <button onclick="App.logout()" class="text-espresso/50 hover:text-espresso transition text-sm">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex flex-col items-center justify-center p-4">
+
+        <!-- ---- VISTA: LOGIN ---- -->
+        <section id="view-login" class="view-section active w-full max-w-sm">
+            <div class="bg-white rounded-xl shadow-md p-8 border border-espresso/5 fade-in">
+
+                <div class="text-center mb-10">
+                    <i class="fa-solid fa-gem text-espresso text-4xl mb-4 opacity-90"></i>
+                    <h1 class="text-2xl font-light tracking-wide text-espresso">RARITY BANCO 💎</h1>
+                </div>
+
+
+                <form id="login-form" class="space-y-5" onsubmit="App.handleLogin(event)">
+
+                    <div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-regular fa-user text-espresso/30 text-sm"></i>
+                            </div>
+                            <input type="text" id="login-username" required placeholder="Usuario"
+                                class="w-full pl-10 pr-3 py-2.5 bg-transparent border-b border-espresso/20 focus:outline-none focus:border-espresso transition text-sm">
+                        </div>
+                    </div>
+
+
+                    <div>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                <i class="fa-solid fa-lock text-espresso/30 text-sm"></i>
+                            </div>
+                            <input type="password" id="login-password" required placeholder="Contraseña"
+                                class="w-full pl-10 pr-3 py-2.5 bg-transparent border-b border-espresso/20 focus:outline-none focus:border-espresso transition text-sm">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="login-btn"
+                        class="w-full bg-espresso hover:bg-espresso-dark text-crema py-2.5 rounded transition text-sm tracking-wide mt-4">
+                        <span>Ingresar</span>
+                    </button>
+
+
+                    <div id="login-error" class="hidden text-red-800 bg-red-50 text-xs text-center p-2 rounded mt-2"></div>
+
+                </form>
+            </div>
+        </section>
+
+
+
+        <section id="view-client" class="view-section w-full max-w-4xl fade-in mt-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <div class="bg-espresso rounded-xl shadow-md p-8 lg:col-span-1 text-crema relative overflow-hidden">
+                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-5 rounded-full"></div>
+                    <p class="text-crema/60 text-xs uppercase tracking-widest mb-2">Saldo Disponible</p>
+                    <div class="text-4xl font-light mb-6" id="client-balance"></div>
+                    <div class="text-crema/50 text-xs mb-8 font-mono" id="client-account"></div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button class="bg-crema text-espresso hover:bg-white transition rounded py-2 text-xs font-medium uppercase tracking-wider">
+                            Transferir
+                        </button>
+                        <button class="bg-transparent border border-crema/30 text-crema hover:bg-crema/10 transition rounded py-2 text-xs font-medium uppercase tracking-wider">
+                            Pagar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-sm border border-espresso/5 p-8 lg:col-span-2">
+                    <h2 class="text-sm font-semibold tracking-wide text-espresso mb-6 uppercase">Movimientos</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <tbody id="client-transactions" class="text-sm divide-y divide-espresso/5"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <section id="view-worker" class="view-section w-full max-w-5xl fade-in mt-6">
+            <div class="mb-8 flex justify-between items-center">
+                <h1 class="text-xl font-light tracking-wide text-espresso">Panel Operativo</h1>
+                <input type="text" placeholder="Buscar cliente..."
+                    class="px-4 py-2 text-sm border-b border-espresso/20 bg-transparent w-64 focus:outline-none focus:border-espresso">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-xl border border-espresso/5 shadow-sm">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Clientes</p>
+                    <p class="text-2xl font-light text-espresso">24</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-espresso/5 shadow-sm">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Pendientes</p>
+                    <p class="text-2xl font-light text-espresso">7</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl border border-espresso/5 shadow-sm">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Exitosas</p>
+                    <p class="text-2xl font-light text-espresso">156</p>
+                </div>
+            </div>
+
+
+            <div class="bg-white rounded-xl shadow-sm border border-espresso/5 p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-sm font-semibold tracking-wide text-espresso uppercase">Solicitudes</h2>
+                    <button class="text-xs bg-espresso text-crema px-3 py-1.5 rounded uppercase tracking-wider hover:bg-espresso-dark transition">
+                        Nuevo
+                    </button>
+                </div>
+                <table class="w-full text-left">
+                    <thead class="text-[10px] uppercase tracking-wider text-espresso/40">
+                        <tr>
+                            <th class="pb-3 font-normal">ID</th>
+                            <th class="pb-3 font-normal">Cliente</th>
+                            <th class="pb-3 font-normal">Tipo</th>
+                            <th class="pb-3 font-normal">Estado</th>
+                            <th class="pb-3 font-normal text-right">Acción</th>
+                        </tr>
+                    </thead>
+                    <tbody id="worker-requests" class="text-sm divide-y divide-espresso/5"></tbody>
+                </table>
+            </div>
+        </section>
+
+
+        <section id="view-admin" class="view-section w-full max-w-5xl fade-in mt-6">
+            <div class="mb-8 flex justify-between items-center">
+                <h1 class="text-xl font-light tracking-wide text-espresso">Administración</h1>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Fondo Total</p>
+                    <p class="text-xl font-light text-espresso">$450.2M</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Usuarios</p>
+                    <p class="text-xl font-light text-espresso">12,450</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Personal</p>
+                    <p class="text-xl font-light text-espresso">42</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Alertas</p>
+                    <p class="text-xl font-light text-espresso">3</p>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-sm border border-espresso/5 p-6">
+                <h2 class="text-sm font-semibold tracking-wide text-espresso uppercase mb-6">Personal</h2>
+                <table class="w-full text-left">
+                    <thead class="text-[10px] uppercase tracking-wider text-espresso/40">
+                        <tr>
+                            <th class="pb-3 font-normal">Empleado</th>
+                            <th class="pb-3 font-normal">Sucursal</th>
+                            <th class="pb-3 font-normal">Rol</th>
+                            <th class="pb-3 font-normal">Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-workers" class="text-sm divide-y divide-espresso/5"></tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="app.js"></script>
+
+</body>
+</html>
