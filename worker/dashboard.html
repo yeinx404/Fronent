@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rarity Banco — Panel Operativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        espresso: { DEFAULT: '#4E342E', light: '#6D4C41', dark: '#3E2723' },
+                        crema: { DEFAULT: '#FFF8E7', dark: '#F3E8D6' }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body class="bg-crema text-espresso font-sans min-h-screen flex flex-col">
+
+    <nav id="main-nav" class="bg-white border-b border-espresso/10 shadow-sm fixed top-0 left-0 right-0 z-40"></nav>
+
+    <div class="flex pt-16" style="min-height:100vh;">
+
+        <aside id="sidebar" style="width:220px;min-width:220px;background:white;border-right:1px solid rgba(78,52,46,0.08);padding:1.5rem 0;display:flex;flex-direction:column;gap:4px;position:fixed;top:64px;height:calc(100vh - 64px);overflow-y:auto;"></aside>
+
+        <main style="margin-left:220px;flex:1;padding:2rem;background:#FDFAF5;min-height:calc(100vh - 64px);">
+
+            <div style="margin-bottom:2rem;">
+                <h1 style="font-size:22px;font-weight:300;color:#4E342E;" id="worker-greeting"></h1>
+                <p style="font-size:13px;color:rgba(78,52,46,0.5);margin-top:4px;">Tienes 7 solicitudes pendientes para revisar hoy.</p>
+            </div>
+
+            <div style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.08);padding:1rem 1.25rem;display:flex;align-items:center;gap:12px;margin-bottom:2rem;box-shadow:0 2px 12px rgba(78,52,46,0.05);">
+                <i class="ti ti-search" style="font-size:18px;color:rgba(78,52,46,0.35);flex-shrink:0;"></i>
+                <input type="text" placeholder="Buscar por nombre, documento, cuenta o tarjeta..."
+                    style="border:none;outline:none;background:transparent;font-size:14px;color:#4E342E;width:100%;">
+                <span style="font-size:10px;color:rgba(78,52,46,0.3);background:#F3E8D6;padding:3px 8px;border-radius:6px;white-space:nowrap;">⌘ K</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-4 mb-6">
+                <div class="card-animate" style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                    <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(78,52,46,0.4);margin-bottom:6px;">Atendidos hoy</p>
+                    <p style="font-size:28px;font-weight:300;color:#4E342E;line-height:1;">12</p>
+                </div>
+                <div class="card-animate" style="background:#4E342E;border-radius:14px;padding:1.25rem;box-shadow:0 4px 16px rgba(78,52,46,0.25);">
+                    <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,248,231,0.5);margin-bottom:6px;">Pendientes</p>
+                    <p style="font-size:28px;font-weight:300;color:#FFF8E7;line-height:1;">7</p>
+                </div>
+                <div class="card-animate" style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                    <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(78,52,46,0.4);margin-bottom:6px;">Aprobadas hoy</p>
+                    <p style="font-size:28px;font-weight:300;color:#4E342E;line-height:1;">18</p>
+                </div>
+                <div class="card-animate" style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                    <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(78,52,46,0.4);margin-bottom:6px;">T. promedio</p>
+                    <p style="font-size:28px;font-weight:300;color:#4E342E;line-height:1;">8<span style="font-size:14px;opacity:0.5;">min</span></p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 mb-6">
+                <div style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1rem;">Acciones rápidas</p>
+                    <div style="display:flex;flex-direction:column;gap:8px;">
+                        <button class="worker-action-btn"><i class="ti ti-user-plus"></i> Nuevo cliente</button>
+                        <button class="worker-action-btn"><i class="ti ti-building-bank"></i> Abrir cuenta</button>
+                        <button class="worker-action-btn"><i class="ti ti-credit-card"></i> Emitir tarjeta</button>
+                        <button class="worker-action-btn"><i class="ti ti-file-plus"></i> Registrar crédito</button>
+                    </div>
+                </div>
+                <div class="col-span-2" style="background:#F7EFE0;border-radius:14px;border:1px solid rgba(78,52,46,0.06);padding:1.25rem;">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1rem;">Carga de trabajo</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div style="background:white;border-radius:10px;padding:1rem;">
+                            <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">Pendientes</p>
+                            <p style="font-size:24px;font-weight:600;color:#4E342E;">7</p>
+                        </div>
+                        <div style="background:white;border-radius:10px;padding:1rem;">
+                            <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">En revisión</p>
+                            <p style="font-size:24px;font-weight:600;color:#4E342E;">3</p>
+                        </div>
+                        <div style="background:white;border-radius:10px;padding:1rem;">
+                            <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">Aprobadas hoy</p>
+                            <p style="font-size:24px;font-weight:600;color:#4E342E;">18</p>
+                        </div>
+                        <div style="background:white;border-radius:10px;padding:1rem;">
+                            <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">Rechazadas</p>
+                            <p style="font-size:24px;font-weight:600;color:#4E342E;">2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.5rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);">Solicitudes recientes</p>
+                    <a href="solicitudes.html" style="font-size:11px;color:rgba(78,52,46,0.4);border-bottom:1px solid rgba(78,52,46,0.2);text-decoration:none;">Ver todas</a>
+                </div>
+                <table class="w-full text-left">
+                    <thead>
+                        <tr style="border-bottom:1px solid rgba(78,52,46,0.08);">
+                            <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">ID</th>
+                            <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Cliente</th>
+                            <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Tipo</th>
+                            <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Prioridad</th>
+                            <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Estado</th>
+                            <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Fecha</th>
+                            <th style="font-size:9px;font-weight:700;text-align:right;padding-bottom:10px;"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="requests-table" style="font-size:13px;"></tbody>
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="../components/nav.js"></script>
+    <script src="../components/sidebar.js"></script>
+    <script src="../components/base.js"></script>
+    <script>
+        const hour = new Date().getHours();
+        const greeting = hour < 12 ? 'Buenos días' : hour < 18 ? 'Buenas tardes' : 'Buenas noches';
+        document.getElementById('worker-greeting').textContent = `${greeting}, Laura.`;
+
+        Base.init('dashboard', 'Laura Gómez', 'worker');
+
+        const requests = [
+            { id: 'R-001', client: 'María F.', type: 'Apertura de cuenta', priority: 'Alta', status: 'Pendiente', date: '14 Jun 2026' },
+            { id: 'R-002', client: 'Empresa XYZ', type: 'Crédito empresarial', priority: 'Alta', status: 'Revisión', date: '13 Jun 2026' },
+            { id: 'R-003', client: 'Pedro Ruiz', type: 'Tarjeta débito', priority: 'Media', status: 'Pendiente', date: '13 Jun 2026' },
+            { id: 'R-004', client: 'Ana Torres', type: 'Crédito personal', priority: 'Baja', status: 'Aprobada', date: '12 Jun 2026' },
+            { id: 'R-005', client: 'Constructora ABC', type: 'Apertura de cuenta', priority: 'Media', status: 'Revisión', date: '12 Jun 2026' },
+        ];
+
+        const statusClass = { 'Pendiente': 'badge-pending', 'Revisión': 'badge-review', 'Aprobada': 'badge-approved', 'Rechazada': 'badge-rejected' };
+        const priorityClass = { 'Alta': 'priority-high', 'Media': 'priority-medium', 'Baja': 'priority-low' };
+
+        const tbody = document.getElementById('requests-table');
+        requests.forEach(r => {
+            tbody.innerHTML += `
+                <tr style="border-bottom:1px solid rgba(78,52,46,0.05);">
+                    <td style="padding:12px 0;font-family:monospace;font-size:11px;color:rgba(78,52,46,0.4);">${r.id}</td>
+                    <td style="padding:12px 8px;font-weight:500;color:#4E342E;">${r.client}</td>
+                    <td style="padding:12px 8px;color:rgba(78,52,46,0.6);font-size:12px;">${r.type}</td>
+                    <td style="padding:12px 8px;"><span class="${priorityClass[r.priority]}" style="font-size:12px;">${r.priority}</span></td>
+                    <td style="padding:12px 8px;"><span style="font-size:10px;padding:3px 10px;border-radius:99px;font-weight:600;" class="${statusClass[r.status]}">${r.status}</span></td>
+                    <td style="padding:12px 8px;font-size:12px;color:rgba(78,52,46,0.45);">${r.date}</td>
+                    <td style="padding:12px 0;text-align:right;"><a href="solicitudes.html" style="font-size:11px;color:#4E342E;background:#F3E8D6;padding:5px 12px;border-radius:6px;text-decoration:none;">Ver</a></td>
+                </tr>
+            `;
+        });
+    </script>
+</body>
+</html>

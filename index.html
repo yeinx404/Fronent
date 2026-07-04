@@ -3,211 +3,347 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rarity Banco 💎</title>
-
+    <title>Rarity Banco</title>
     <script src="https://cdn.tailwindcss.com"></script>
-
-
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        espresso: {
-                            DEFAULT: '#4E342E',
-                            light: '#6D4C41',
-                            dark: '#3E2723',
-                        },
-                        crema: {
-                            DEFAULT: '#FFF8E7',
-                            dark: '#F3E8D6',
-                        }
+                        espresso: { DEFAULT: '#4E342E', light: '#6D4C41', dark: '#3E2723' },
+                        crema: { DEFAULT: '#FFF8E7', dark: '#F3E8D6' }
                     }
                 }
             }
         }
     </script>
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-crema text-espresso font-sans min-h-screen flex flex-col">
 
-
-    <nav id="main-nav" class="bg-white border-b border-espresso/10 shadow-sm hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <!-- NAV -->
+    <nav id="main-nav" class="bg-white border-b border-espresso/10 shadow-sm hidden fixed top-0 left-0 right-0 z-40">
+        <div class="w-full px-6">
             <div class="flex justify-between h-16">
-
-                <div class="flex items-center">
-                    <i class="fa-solid fa-gem text-espresso text-xl mr-3"></i>
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-building-columns text-espresso text-xl"></i>
                     <span class="font-semibold tracking-widest text-espresso">RARITY BANCO</span>
-                    <span id="role-badge" class="ml-4 px-2 py-0.5 text-[10px] uppercase tracking-wider rounded border border-espresso/20 text-espresso/70 hidden sm:block"></span>
+                    <span id="role-badge" class="px-2 py-0.5 text-[10px] uppercase tracking-wider rounded border border-espresso/20 text-espresso/70 hidden sm:block"></span>
                 </div>
-
-                <div class="flex items-center space-x-4">
+                <div class="flex items-center gap-4">
                     <span id="nav-user-name" class="hidden sm:block text-sm text-espresso/80 font-medium"></span>
                     <button onclick="App.logout()" class="text-espresso/50 hover:text-espresso transition text-sm">
                         <i class="fa-solid fa-right-from-bracket"></i>
                     </button>
                 </div>
-
             </div>
         </div>
     </nav>
 
+    <!-- TASKBAR (solo cliente) -->
+    <div id="taskbar" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 opacity-0 pointer-events-none">
+        <div class="bg-white/90 backdrop-blur-sm border border-espresso/10 shadow-xl rounded-2xl px-12 py-5 flex items-center gap-8">
+            <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                <div class="w-16 h-16 rounded-full bg-crema-dark group-hover:bg-espresso/10 flex items-center justify-center transition-all">
+                    <i class="ti ti-transfer text-espresso" style="font-size:26px;"></i>
+                </div>
+                <span class="text-xs text-espresso/60 font-medium tracking-wide">Transferir</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                <div class="w-16 h-16 rounded-full bg-crema-dark group-hover:bg-espresso/10 flex items-center justify-center transition-all">
+                    <i class="ti ti-device-mobile text-espresso" style="font-size:26px;"></i>
+                </div>
+                <span class="text-xs text-espresso/60 font-medium tracking-wide">Recargar</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                <div class="w-16 h-16 rounded-full bg-crema-dark group-hover:bg-espresso/10 flex items-center justify-center transition-all">
+                    <i class="ti ti-receipt text-espresso" style="font-size:26px;"></i>
+                </div>
+                <span class="text-xs text-espresso/60 font-medium tracking-wide">Pagar</span>
+            </div>
+            <div class="flex flex-col items-center gap-2 cursor-pointer group">
+                <div class="w-16 h-16 rounded-full bg-crema-dark group-hover:bg-espresso/10 flex items-center justify-center transition-all">
+                    <i class="ti ti-history text-espresso" style="font-size:26px;"></i>
+                </div>
+                <span class="text-xs text-espresso/60 font-medium tracking-wide">Historial</span>
+            </div>
+        </div>
+    </div>
+
     <main class="flex-grow flex flex-col items-center justify-center p-4">
 
-        <!-- ---- VISTA: LOGIN ---- -->
+        <!-- LOGIN -->
         <section id="view-login" class="view-section active w-full max-w-sm">
             <div class="bg-white rounded-xl shadow-md p-8 border border-espresso/5 fade-in">
-
                 <div class="text-center mb-10">
-                    <i class="fa-solid fa-gem text-espresso text-4xl mb-4 opacity-90"></i>
-                    <h1 class="text-2xl font-light tracking-wide text-espresso">RARITY BANCO 💎</h1>
+                    <i class="fa-solid fa-building-columns text-espresso text-4xl mb-4 opacity-90"></i>
+                    <h1 class="text-2xl font-light tracking-wide text-espresso">RARITY BANCO</h1>
                 </div>
-
-
                 <form id="login-form" class="space-y-5" onsubmit="App.handleLogin(event)">
-
-                    <div>
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <i class="fa-regular fa-user text-espresso/30 text-sm"></i>
-                            </div>
-                            <input type="text" id="login-username" required placeholder="Usuario"
-                                class="w-full pl-10 pr-3 py-2.5 bg-transparent border-b border-espresso/20 focus:outline-none focus:border-espresso transition text-sm">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-regular fa-user text-espresso/30 text-sm"></i>
                         </div>
+                        <input type="text" id="login-username" required placeholder="Usuario"
+                            class="w-full pl-10 pr-3 py-2.5 bg-transparent border-b border-espresso/20 focus:outline-none focus:border-espresso transition text-sm">
                     </div>
-
-
-                    <div>
-                        <div class="relative">
-                            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-                                <i class="fa-solid fa-lock text-espresso/30 text-sm"></i>
-                            </div>
-                            <input type="password" id="login-password" required placeholder="Contraseña"
-                                class="w-full pl-10 pr-3 py-2.5 bg-transparent border-b border-espresso/20 focus:outline-none focus:border-espresso transition text-sm">
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <i class="fa-solid fa-lock text-espresso/30 text-sm"></i>
                         </div>
+                        <input type="password" id="login-password" required placeholder="Contraseña"
+                            class="w-full pl-10 pr-3 py-2.5 bg-transparent border-b border-espresso/20 focus:outline-none focus:border-espresso transition text-sm">
                     </div>
-
                     <button type="submit" id="login-btn"
                         class="w-full bg-espresso hover:bg-espresso-dark text-crema py-2.5 rounded transition text-sm tracking-wide mt-4">
                         <span>Ingresar</span>
                     </button>
-
-
                     <div id="login-error" class="hidden text-red-800 bg-red-50 text-xs text-center p-2 rounded mt-2"></div>
-
                 </form>
             </div>
         </section>
 
-
-
-        <section id="view-client" class="view-section w-full max-w-4xl fade-in mt-6">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
-                <div class="bg-espresso rounded-xl shadow-md p-8 lg:col-span-1 text-crema relative overflow-hidden">
-                    <div class="absolute -right-10 -top-10 w-40 h-40 bg-white opacity-5 rounded-full"></div>
-                    <p class="text-crema/60 text-xs uppercase tracking-widest mb-2">Saldo Disponible</p>
-                    <div class="text-4xl font-light mb-6" id="client-balance"></div>
-                    <div class="text-crema/50 text-xs mb-8 font-mono" id="client-account"></div>
-
-                    <div class="grid grid-cols-2 gap-4">
-                        <button class="bg-crema text-espresso hover:bg-white transition rounded py-2 text-xs font-medium uppercase tracking-wider">
-                            Transferir
-                        </button>
-                        <button class="bg-transparent border border-crema/30 text-crema hover:bg-crema/10 transition rounded py-2 text-xs font-medium uppercase tracking-wider">
-                            Pagar
-                        </button>
+        <!-- CLIENTE -->
+        <section id="view-client" class="view-section w-full fade-in px-2 pt-20">
+            <div class="grid gap-5 mb-5" style="grid-template-columns: 2fr 3fr;">
+                <div class="card-bank" style="background:linear-gradient(135deg,#4E342E 0%,#3E2723 100%);border-radius:20px;padding:1.75rem;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:1rem;box-shadow:0 16px 48px rgba(78,52,46,0.35);min-height:195px;">
+                    <div style="position:absolute;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,0.04);top:-90px;right:-90px;"></div>
+                    <div style="position:absolute;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,0.03);bottom:-50px;left:-40px;"></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;position:relative;">
+                        <span style="font-size:11px;font-weight:700;letter-spacing:0.22em;color:rgba(255,248,231,0.55);text-transform:uppercase;">Rarity Banco</span>
+                        <div style="opacity:0.4;"><div style="width:14px;height:14px;border:1.5px solid #FFF8E7;border-radius:50%;border-left:none;border-bottom:none;transform:rotate(-45deg);"></div></div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:10px;position:relative;">
+                        <div style="width:38px;height:28px;background:linear-gradient(135deg,#c8a96e,#e8c98a);border-radius:5px;box-shadow:0 2px 6px rgba(0,0,0,0.2);"></div>
+                        <span style="font-size:9px;color:rgba(255,248,231,0.4);letter-spacing:0.15em;text-transform:uppercase;">Débito</span>
+                    </div>
+                    <div style="font-size:14px;letter-spacing:0.25em;color:rgba(255,248,231,0.9);font-family:monospace;margin-top:auto;position:relative;" id="client-account"></div>
+                    <div style="display:flex;justify-content:space-between;align-items:flex-end;position:relative;">
+                        <div>
+                            <div style="font-size:8px;text-transform:uppercase;letter-spacing:0.12em;color:rgba(255,248,231,0.3);margin-bottom:3px;">Titular</div>
+                            <div style="font-size:13px;color:#FFF8E7;font-weight:500;" id="client-name"></div>
+                            <div style="font-size:8px;color:rgba(255,248,231,0.3);margin-top:3px;">Exp. 06/28</div>
+                        </div>
+                        <div style="text-align:right;">
+                            <div style="font-size:8px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,248,231,0.3);margin-bottom:3px;">Saldo disponible</div>
+                            <div style="font-size:20px;color:#FFF8E7;font-weight:300;letter-spacing:-0.5px;line-height:1;" id="client-balance"></div>
+                            <div style="font-size:14px;font-weight:900;font-style:italic;color:rgba(255,248,231,0.5);letter-spacing:-1px;margin-top:6px;">VISA</div>
+                        </div>
                     </div>
                 </div>
+                <div style="background:#FFFDF5;border-radius:16px;border:1px solid rgba(78,52,46,0.07);padding:1.5rem;box-shadow:0 2px 12px rgba(78,52,46,0.05);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                        <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);">Movimientos recientes</p>
+                        <span style="font-size:10px;color:rgba(78,52,46,0.4);cursor:pointer;border-bottom:1px solid rgba(78,52,46,0.2);">Ver todos</span>
+                    </div>
+                    <table class="w-full"><tbody id="client-transactions" class="divide-y divide-espresso/5"></tbody></table>
+                </div>
+            </div>
+            <div class="grid gap-5 mb-5" style="grid-template-columns:1.5fr 3.5fr;">
+                <div style="background:#F7EFE0;border-radius:16px;border:1px solid rgba(78,52,46,0.06);padding:1.5rem;">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1.25rem;">Resumen del mes</p>
+                    <div style="display:flex;flex-direction:column;gap:1rem;">
+                        <div>
+                            <p style="font-size:10px;color:rgba(78,52,46,0.45);margin-bottom:4px;">Ingresos</p>
+                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                                <span id="summary-income" style="font-size:17px;font-weight:600;color:#4E342E;"></span>
+                                <span id="summary-income-change" style="font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(78,52,46,0.08);font-weight:600;"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <p style="font-size:10px;color:rgba(78,52,46,0.45);margin-bottom:4px;">Gastos</p>
+                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                                <span id="summary-expenses" style="font-size:17px;font-weight:600;color:#4E342E;"></span>
+                                <span id="summary-expenses-change" style="font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(78,52,46,0.08);font-weight:600;"></span>
+                            </div>
+                        </div>
+                        <div style="border-top:1px solid rgba(78,52,46,0.1);padding-top:1rem;">
+                            <p style="font-size:10px;color:rgba(78,52,46,0.45);margin-bottom:4px;">Ahorrado</p>
+                            <div style="display:flex;align-items:center;justify-content:space-between;">
+                                <span id="summary-saved" style="font-size:20px;font-weight:700;color:#4E342E;"></span>
+                                <span id="summary-saved-change" style="font-size:10px;padding:2px 8px;border-radius:99px;background:rgba(78,52,46,0.08);font-weight:600;"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="background:white;border-radius:16px;border:1px solid rgba(78,52,46,0.07);padding:1.5rem;box-shadow:0 4px 20px rgba(78,52,46,0.07);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem;">
+                        <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);">Actividad del año</p>
+                        <span style="font-size:10px;color:rgba(78,52,46,0.35);">2026</span>
+                    </div>
+                    <div id="activity-chart"></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-5 mb-5">
+                <div style="background:white;border-radius:16px;border:1px solid rgba(78,52,46,0.07);padding:1.5rem;box-shadow:0 2px 12px rgba(78,52,46,0.05);">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1.25rem;">Gastos por categoría</p>
+                    <div id="category-expenses" class="flex flex-col gap-4"></div>
+                </div>
+                <div style="background:#F7EFE0;border-radius:16px;border:1px solid rgba(78,52,46,0.06);padding:1.5rem;">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1.25rem;">Metas de ahorro</p>
+                    <div id="savings-goals" class="flex flex-col gap-5"></div>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-5">
+                <div style="background:#FFFDF5;border-radius:16px;border:1px solid rgba(78,52,46,0.07);padding:1.5rem;box-shadow:0 2px 12px rgba(78,52,46,0.04);">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1rem;">Próximos pagos</p>
+                    <div id="upcoming-payments"></div>
+                </div>
+                <div style="background:#EDE0CE;border-radius:16px;border:1px solid rgba(78,52,46,0.08);padding:1.5rem;">
+                    <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.5);margin-bottom:1rem;">Análisis financiero</p>
+                    <div id="insights"></div>
+                </div>
+            </div>
+        </section>
 
-                <div class="bg-white rounded-xl shadow-sm border border-espresso/5 p-8 lg:col-span-2">
-                    <h2 class="text-sm font-semibold tracking-wide text-espresso mb-6 uppercase">Movimientos</h2>
-                    <div class="overflow-x-auto">
+        <!-- WORKER: layout con sidebar -->
+        <section id="view-worker" class="view-section w-full fade-in pt-16" style="min-height:100vh;">
+            <div class="flex" style="min-height:calc(100vh - 64px);">
+
+                <!-- SIDEBAR -->
+                <aside style="width:220px;min-width:220px;background:white;border-right:1px solid rgba(78,52,46,0.08);padding:1.5rem 0;display:flex;flex-direction:column;gap:4px;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;">
+                    <div style="padding:0 1rem 1rem 1rem;border-bottom:1px solid rgba(78,52,46,0.06);margin-bottom:0.5rem;">
+                        <p style="font-size:9px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:rgba(78,52,46,0.35);">Menú principal</p>
+                    </div>
+                    <a class="sidebar-item active" href="#"><i class="ti ti-home-2"></i><span>Inicio</span></a>
+                    <a class="sidebar-item" href="#"><i class="ti ti-users"></i><span>Clientes</span></a>
+                    <a class="sidebar-item" href="#"><i class="ti ti-file-description"></i><span>Solicitudes</span></a>
+                    <a class="sidebar-item" href="#"><i class="ti ti-credit-card"></i><span>Productos</span></a>
+                    <a class="sidebar-item" href="#"><i class="ti ti-coin"></i><span>Créditos</span></a>
+                    <a class="sidebar-item" href="#"><i class="ti ti-calendar"></i><span>Citas</span></a>
+                    <a class="sidebar-item" href="#"><i class="ti ti-chart-bar"></i><span>Reportes</span></a>
+                    <div style="margin-top:auto;padding:1rem 1rem 0 1rem;border-top:1px solid rgba(78,52,46,0.06);">
+                        <a class="sidebar-item" href="#"><i class="ti ti-settings"></i><span>Configuración</span></a>
+                    </div>
+                </aside>
+
+                <!-- CONTENIDO PRINCIPAL -->
+                <div style="flex:1;padding:2rem;overflow-y:auto;background:#FDFAF5;">
+
+                    <!-- Bienvenida -->
+                    <div style="margin-bottom:2rem;">
+                        <h1 style="font-size:22px;font-weight:300;color:#4E342E;" id="worker-greeting"></h1>
+                        <p style="font-size:13px;color:rgba(78,52,46,0.5);margin-top:4px;" id="worker-summary"></p>
+                    </div>
+
+                    <!-- Buscador -->
+                    <div style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.08);padding:1rem 1.25rem;display:flex;align-items:center;gap:12px;margin-bottom:2rem;box-shadow:0 2px 12px rgba(78,52,46,0.05);">
+                        <i class="ti ti-search" style="font-size:18px;color:rgba(78,52,46,0.35);flex-shrink:0;"></i>
+                        <input type="text" placeholder="Buscar por nombre, documento, cuenta o tarjeta..."
+                            style="border:none;outline:none;background:transparent;font-size:14px;color:#4E342E;width:100%;"
+                            class="placeholder-espresso/30">
+                        <span style="font-size:10px;color:rgba(78,52,46,0.3);background:#F3E8D6;padding:3px 8px;border-radius:6px;white-space:nowrap;">⌘ K</span>
+                    </div>
+
+                    <!-- Stats -->
+                    <div class="grid grid-cols-4 gap-4 mb-6">
+                        <div class="card-animate" style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                            <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(78,52,46,0.4);margin-bottom:6px;">Atendidos hoy</p>
+                            <p style="font-size:28px;font-weight:300;color:#4E342E;line-height:1;">12</p>
+                        </div>
+                        <div class="card-animate" style="background:#4E342E;border-radius:14px;padding:1.25rem;box-shadow:0 4px 16px rgba(78,52,46,0.25);">
+                            <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,248,231,0.5);margin-bottom:6px;">Pendientes</p>
+                            <p style="font-size:28px;font-weight:300;color:#FFF8E7;line-height:1;">7</p>
+                        </div>
+                        <div class="card-animate" style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                            <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(78,52,46,0.4);margin-bottom:6px;">Aprobadas hoy</p>
+                            <p style="font-size:28px;font-weight:300;color:#4E342E;line-height:1;">18</p>
+                        </div>
+                        <div class="card-animate" style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                            <p style="font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:rgba(78,52,46,0.4);margin-bottom:6px;">T. promedio</p>
+                            <p style="font-size:28px;font-weight:300;color:#4E342E;line-height:1;">8<span style="font-size:14px;opacity:0.5;">min</span></p>
+                        </div>
+                    </div>
+
+                    <!-- Acciones rápidas + Carga de trabajo -->
+                    <div class="grid grid-cols-3 gap-4 mb-6">
+
+                        <!-- Acciones rápidas -->
+                        <div style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.25rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                            <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1rem;">Acciones rápidas</p>
+                            <div style="display:flex;flex-direction:column;gap:8px;">
+                                <button class="worker-action-btn"><i class="ti ti-user-plus"></i> Nuevo cliente</button>
+                                <button class="worker-action-btn"><i class="ti ti-building-bank"></i> Abrir cuenta</button>
+                                <button class="worker-action-btn"><i class="ti ti-credit-card"></i> Emitir tarjeta</button>
+                                <button class="worker-action-btn"><i class="ti ti-file-plus"></i> Registrar crédito</button>
+                            </div>
+                        </div>
+
+                        <!-- Carga de trabajo -->
+                        <div class="col-span-2" style="background:#F7EFE0;border-radius:14px;border:1px solid rgba(78,52,46,0.06);padding:1.25rem;">
+                            <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);margin-bottom:1rem;">Carga de trabajo</p>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div style="background:white;border-radius:10px;padding:1rem;">
+                                    <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">Pendientes</p>
+                                    <p style="font-size:24px;font-weight:600;color:#4E342E;">7</p>
+                                </div>
+                                <div style="background:white;border-radius:10px;padding:1rem;">
+                                    <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">En revisión</p>
+                                    <p style="font-size:24px;font-weight:600;color:#4E342E;">3</p>
+                                </div>
+                                <div style="background:white;border-radius:10px;padding:1rem;">
+                                    <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">Aprobadas hoy</p>
+                                    <p style="font-size:24px;font-weight:600;color:#4E342E;">18</p>
+                                </div>
+                                <div style="background:white;border-radius:10px;padding:1rem;">
+                                    <p style="font-size:11px;color:rgba(78,52,46,0.5);margin-bottom:4px;">Rechazadas</p>
+                                    <p style="font-size:24px;font-weight:600;color:#4E342E;">2</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabla de solicitudes -->
+                    <div style="background:white;border-radius:14px;border:1px solid rgba(78,52,46,0.07);padding:1.5rem;box-shadow:0 2px 8px rgba(78,52,46,0.04);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.25rem;">
+                            <p style="font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.4);">Solicitudes</p>
+                            <button style="font-size:11px;background:#4E342E;color:#FFF8E7;padding:6px 14px;border-radius:8px;border:none;cursor:pointer;letter-spacing:0.05em;" class="hover:bg-espresso-dark transition">+ Nueva solicitud</button>
+                        </div>
                         <table class="w-full text-left">
-                            <tbody id="client-transactions" class="text-sm divide-y divide-espresso/5"></tbody>
+                            <thead>
+                                <tr style="border-bottom:1px solid rgba(78,52,46,0.08);">
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">ID</th>
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Cliente</th>
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Tipo</th>
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Prioridad</th>
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Estado</th>
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;">Fecha</th>
+                                    <th style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(78,52,46,0.35);padding-bottom:10px;text-align:right;">Acción</th>
+                                </tr>
+                            </thead>
+                            <tbody id="worker-requests" style="font-size:13px;"></tbody>
                         </table>
                     </div>
-                </div>
 
+                </div>
             </div>
         </section>
 
-
-        <section id="view-worker" class="view-section w-full max-w-5xl fade-in mt-6">
-            <div class="mb-8 flex justify-between items-center">
-                <h1 class="text-xl font-light tracking-wide text-espresso">Panel Operativo</h1>
-                <input type="text" placeholder="Buscar cliente..."
-                    class="px-4 py-2 text-sm border-b border-espresso/20 bg-transparent w-64 focus:outline-none focus:border-espresso">
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-                <div class="bg-white p-6 rounded-xl border border-espresso/5 shadow-sm">
-                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Clientes</p>
-                    <p class="text-2xl font-light text-espresso">24</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-espresso/5 shadow-sm">
-                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Pendientes</p>
-                    <p class="text-2xl font-light text-espresso">7</p>
-                </div>
-                <div class="bg-white p-6 rounded-xl border border-espresso/5 shadow-sm">
-                    <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Exitosas</p>
-                    <p class="text-2xl font-light text-espresso">156</p>
-                </div>
-            </div>
-
-
-            <div class="bg-white rounded-xl shadow-sm border border-espresso/5 p-6">
-                <div class="flex justify-between items-center mb-6">
-                    <h2 class="text-sm font-semibold tracking-wide text-espresso uppercase">Solicitudes</h2>
-                    <button class="text-xs bg-espresso text-crema px-3 py-1.5 rounded uppercase tracking-wider hover:bg-espresso-dark transition">
-                        Nuevo
-                    </button>
-                </div>
-                <table class="w-full text-left">
-                    <thead class="text-[10px] uppercase tracking-wider text-espresso/40">
-                        <tr>
-                            <th class="pb-3 font-normal">ID</th>
-                            <th class="pb-3 font-normal">Cliente</th>
-                            <th class="pb-3 font-normal">Tipo</th>
-                            <th class="pb-3 font-normal">Estado</th>
-                            <th class="pb-3 font-normal text-right">Acción</th>
-                        </tr>
-                    </thead>
-                    <tbody id="worker-requests" class="text-sm divide-y divide-espresso/5"></tbody>
-                </table>
-            </div>
-        </section>
-
-
-        <section id="view-admin" class="view-section w-full max-w-5xl fade-in mt-6">
+        <!-- ADMIN -->
+        <section id="view-admin" class="view-section w-full max-w-5xl fade-in pt-20">
             <div class="mb-8 flex justify-between items-center">
                 <h1 class="text-xl font-light tracking-wide text-espresso">Administración</h1>
             </div>
-
             <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5 card-animate">
                     <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Fondo Total</p>
                     <p class="text-xl font-light text-espresso">$450.2M</p>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5 card-animate">
                     <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Usuarios</p>
                     <p class="text-xl font-light text-espresso">12,450</p>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5 card-animate">
                     <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Personal</p>
                     <p class="text-xl font-light text-espresso">42</p>
                 </div>
-                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5">
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-espresso/5 card-animate">
                     <p class="text-xs uppercase tracking-wider text-espresso/50 mb-1">Alertas</p>
                     <p class="text-xl font-light text-espresso">3</p>
                 </div>
             </div>
-
             <div class="bg-white rounded-xl shadow-sm border border-espresso/5 p-6">
                 <h2 class="text-sm font-semibold tracking-wide text-espresso uppercase mb-6">Personal</h2>
                 <table class="w-full text-left">
@@ -227,6 +363,5 @@
     </main>
 
     <script src="app.js"></script>
-
 </body>
 </html>
